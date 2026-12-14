@@ -54,8 +54,8 @@
 		"KINDS": "Decisions can be",
 		"EMAIL_TEXT": "Messages from your mailboxes, next to everything else. Opening one marks it read.",
 		"EMAIL_LABEL": "Your mailboxes",
-		"NOTIFICATIONS_TEXT": "Mentions, assignments, comments and other updates from Gauzy. Select one to mark it read, or mark them all read at once.",
-		"NOTIFICATIONS_LABEL": "Your Gauzy updates",
+		"NOTIFICATIONS_TEXT": "Mentions, assignments, comments and other updates from OneCRM HQ. Select one to mark it read, or mark them all read at once.",
+		"NOTIFICATIONS_LABEL": "Your OneCRM HQ updates",
 		"LATER_TITLE": "Snoozed, done and archived",
 		"LATER_TEXT": "Snooze an item until later, mark it done when it is handled, or archive it. It leaves your inbox for its own tab, where you can bring it back, and each move can be undone.",
 		"OPEN": "Open",
@@ -163,7 +163,7 @@
 	"SOURCE": {
 		"EVER_WORKS": "Ever Works",
 		"EMAIL": "Email",
-		"GAUZY": "Gauzy",
+		"GAUZY": "OneCRM HQ",
 		"SYSTEM": "System"
 	},
 	"STATUS": {

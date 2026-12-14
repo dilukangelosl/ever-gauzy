@@ -13,7 +13,7 @@
 	"CONNECTION": {
 		"EVER_CLOUD": "Operated by Ever Cloud. The connection of this installation is managed by Ever.",
 		"KEY_MATERIAL": "Set ENCRYPTION_KEY (or a strong, unique JWT_SECRET) on the API before connecting: the connection key and the documents of the connection are stored encrypted with it.",
-		"NOTICE": "Connecting sends Ever Platform: the product (Ever Gauzy) and its version, how it is installed (EVER_INSTALL_SOURCE), whether this API also serves Ever Teams, the public part of a key this installation makes for the connection, the address of this web app so app.ever.co can send you back here (https only; Ever Platform keeps only a fingerprint of it) and, if you choose, the ids of this organization and its tenant to link it at once. No address of this installation's API, no name and no e-mail address is sent. Paste the connect code you created in app.ever.co.",
+		"NOTICE": "Connecting sends Ever Platform: the product (OneCRM HQ) and its version, how it is installed (EVER_INSTALL_SOURCE), whether this API also serves Ever Teams, the public part of a key this installation makes for the connection, the address of this web app so app.ever.co can send you back here (https only; Ever Platform keeps only a fingerprint of it) and, if you choose, the ids of this organization and its tenant to link it at once. No address of this installation's API, no name and no e-mail address is sent. Paste the connect code you created in app.ever.co.",
 		"SECRET_SHORT": "The secret that protects the keys of this connection (ENCRYPTION_KEY, or JWT_SECRET) is shorter than 32 characters. Use a long, random one.",
 		"KEY_UNREADABLE": "The connection key of this installation cannot be read since ENCRYPTION_KEY or JWT_SECRET changed, so nothing can be sent. Disconnect, then connect again with a new connect code.",
 		"RETURN_UNUSABLE": "The address of this web app (CLIENT_BASE_URL) is plain http outside this computer, so it is not sent: after a consent in app.ever.co, come back to this page yourself.",
@@ -179,9 +179,9 @@
 		"entitlement_invalid": "The entitlement document was refused: it does not name this installation, it is older than the current one, or it does not verify."
 	},
 	"PROVISION": {
-		"TITLE": "Create your Ever Gauzy workspace",
+		"TITLE": "Create your OneCRM HQ workspace",
 		"LOADING": "Loading…",
-		"LEAD": "Create your Ever Gauzy workspace {{ name }}, linked to ever.co/{{ handle }}.",
+		"LEAD": "Create your OneCRM HQ workspace {{ name }}, linked to ever.co/{{ handle }}.",
 		"ALREADY_CREATED": "This workspace was already created. Confirm to open it.",
 		"WILL_CREATE": "This includes:",
 		"ITEMS": {
@@ -202,7 +202,7 @@
 		"CREATED": "Your workspace {{ name }} was created.",
 		"EXISTS": "Your workspace {{ name }} is ready.",
 		"SIGNING_IN": "Signing you in…",
-		"OPEN": "Open Ever Gauzy",
+		"OPEN": "Open OneCRM HQ",
 		"BACK_TO_EVER": "Back to Ever",
 		"ERRORS": {
 			"identity_mismatch": "Signed in as a different Ever ID than the one that started this. Sign out and try again.",
@@ -210,7 +210,7 @@
 			"intent_invalid": "This link is not valid. Start again from Ever.",
 			"sign_in_required": "Your sign-in has expired. Start again from Ever.",
 			"intent_replayed": "This request was already used. Start again from Ever.",
-			"organization_already_linked": "Your Ever organization already has an Ever Gauzy workspace.",
+			"organization_already_linked": "Your Ever organization already has an OneCRM HQ workspace.",
 			"validation_failed": "Your Ever plan does not include this yet. Go back to Ever to choose a plan.",
 			"provisioning_in_progress": "Your workspace is being created. Try again in a moment.",
 			"rate_limited": "Too many attempts. Wait a minute, then try again.",
