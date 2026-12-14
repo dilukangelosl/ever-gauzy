@@ -17,7 +17,6 @@ import { IntegrationLinearUiPlugin } from '@gauzy/plugin-integration-linear-ui';
 import { IntegrationAsanaUiPlugin } from '@gauzy/plugin-integration-asana-ui';
 import { IntegrationTrelloUiPlugin } from '@gauzy/plugin-integration-trello-ui';
 import { IntegrationJiraUiPlugin } from '@gauzy/plugin-integration-jira-ui';
-import { EverConnectUiPlugin } from '@gauzy/plugin-ever-connect-ui';
 import { DashboardTimeTrackReactUiPlugin } from '@gauzy/plugin-dashboard-time-track-react-ui';
 import { AiChatReactUiPlugin } from '@gauzy/plugin-ai-chat-react-ui';
 import { AuthZitadelUiPlugin } from '@gauzy/plugin-auth-zitadel-ui';
@@ -121,9 +120,6 @@ export const uiPluginConfig: PluginUiConfig = {
 		IntegrationTrelloUiPlugin,
 		// Integrations > Jira, the same way (JIRA_ENABLED).
 		IntegrationJiraUiPlugin,
-		// Integrations > Ever Platform. Where the API's Ever Platform module is not loaded (the
-		// default) the page only says so.
-		EverConnectUiPlugin,
 
 		// Job Plugins
 		JobsPlugin.init({
