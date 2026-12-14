@@ -78,7 +78,7 @@
 
       @if (showOrganizationsSelector && selectorsVisibility?.organization) {
         <nb-action
-          class="show-large-up organization-selector-container"
+          class="organization-selector-container"
           >
           <ga-organization-selector
             dropdownClass="header-entity-select"
@@ -173,17 +173,7 @@
           <ngx-date-range-picker class="date-range-selector"></ngx-date-range-picker>
         }
       }
-      @if (selectorsVisibility?.organization) {
-        <div>
-          <h6>{{ 'HEADER.SELECT_AN_ORGANIZATION' | translate }}</h6>
-        </div>
-        @if (showOrganizationsSelector) {
-          <ga-organization-selector
-            dropdownClass="header-entity-select"
-            class="header-selector organization-selector"
-          ></ga-organization-selector>
-        }
-      }
+      <!-- OneCRM HQ: organization switcher stays in the header bar on every width -->
     </div>
   }
 

@@ -21,7 +21,9 @@ ng-select {
     width: 1.125rem;
     height: 1.125rem;
     border-radius: var(--gauzy-radius-sm, 6px);
-    object-fit: cover;
+    // OneCRM HQ: contain, not cover — wide wordmark logos were cropped to a sliver.
+    object-fit: contain;
+    background: #fff;
   }
 }
 
@@ -48,4 +50,32 @@ ng-select {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+// OneCRM HQ: dropdown rows (panel is appended to body, so this must be global).
+::ng-deep .ng-dropdown-panel.organization-entity-select .ng-option {
+  display: flex !important;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem !important;
+  min-height: 2.5rem;
+
+  img {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--gauzy-radius-sm, 6px);
+    object-fit: contain;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(126, 126, 143, 0.2);
+  }
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+::ng-deep .ng-dropdown-panel.organization-entity-select {
+  min-width: 14rem;
+  max-width: calc(100vw - 1rem);
 }
