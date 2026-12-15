@@ -81,6 +81,62 @@
 
 								<div class="field">
 									<dt class="field-label">
+										<nb-icon class="field-icon" icon="message-circle-outline" aria-hidden="true"></nb-icon>
+										WhatsApp
+									</dt>
+									<dd class="field-value">
+										@if (selectedContact?.whatsapp) {
+											<a [href]="'https://wa.me/' + waDigits(selectedContact.whatsapp)" target="_blank" rel="noopener noreferrer">{{ selectedContact.whatsapp }}</a>
+										} @else {
+											<span class="field-empty">&mdash;</span>
+										}
+									</dd>
+								</div>
+
+								<div class="field">
+									<dt class="field-label">
+										<nb-icon class="field-icon" icon="paper-plane-outline" aria-hidden="true"></nb-icon>
+										Telegram
+									</dt>
+									<dd class="field-value">
+										@if (selectedContact?.telegram) {
+											<a [href]="tgLink(selectedContact.telegram)" target="_blank" rel="noopener noreferrer">{{ selectedContact.telegram }}</a>
+										} @else {
+											<span class="field-empty">&mdash;</span>
+										}
+									</dd>
+								</div>
+
+								<div class="field">
+									<dt class="field-label">
+										<nb-icon class="field-icon" icon="linkedin-outline" aria-hidden="true"></nb-icon>
+										LinkedIn
+									</dt>
+									<dd class="field-value">
+										@if (selectedContact?.linkedin) {
+											<a [href]="profileUrl(selectedContact.linkedin, 'https://www.linkedin.com/in/')" target="_blank" rel="noopener noreferrer">{{ selectedContact.linkedin }}</a>
+										} @else {
+											<span class="field-empty">&mdash;</span>
+										}
+									</dd>
+								</div>
+
+								<div class="field">
+									<dt class="field-label">
+										<nb-icon class="field-icon" icon="twitter-outline" aria-hidden="true"></nb-icon>
+										X (Twitter)
+									</dt>
+									<dd class="field-value">
+										@if (selectedContact?.xProfile) {
+											<a [href]="profileUrl(selectedContact.xProfile, 'https://x.com/')" target="_blank" rel="noopener noreferrer">{{ selectedContact.xProfile }}</a>
+										} @else {
+											<span class="field-empty">&mdash;</span>
+										}
+									</dd>
+								</div>
+
+								<div class="field">
+									<dt class="field-label">
 										<nb-icon class="field-icon" icon="printer-outline" aria-hidden="true"></nb-icon>
 										{{ 'ORGANIZATIONS_PAGE.EDIT.FAX' | translate }}
 									</dt>

@@ -43,6 +43,10 @@ export interface IOrganizationContact
 	contactType: ContactType;
 	primaryEmail: string;
 	primaryPhone: string;
+	whatsapp?: string;
+	telegram?: string;
+	linkedin?: string;
+	xProfile?: string;
 	phones?: string[];
 	notes?: string;
 	imageUrl?: string;
@@ -69,6 +73,10 @@ export interface IOrganizationContactCreateInput
 	name: string;
 	primaryEmail?: string;
 	primaryPhone?: string;
+	whatsapp?: string;
+	telegram?: string;
+	linkedin?: string;
+	xProfile?: string;
 	phones?: string[];
 	notes?: string;
 	imageUrl?: string;

@@ -119,6 +119,38 @@ export class OrganizationContact extends TenantOrganizationBaseEntity implements
 	@MultiORMColumn({ nullable: true })
 	primaryPhone: string;
 
+	/** OneCRM HQ: WhatsApp number. */
+	@ApiPropertyOptional({ type: () => String })
+	@IsOptional()
+	@IsString()
+	@MaxLength(255)
+	@MultiORMColumn({ type: 'varchar', length: 255, nullable: true })
+	whatsapp?: string;
+
+	/** OneCRM HQ: Telegram username or ID. */
+	@ApiPropertyOptional({ type: () => String })
+	@IsOptional()
+	@IsString()
+	@MaxLength(255)
+	@MultiORMColumn({ type: 'varchar', length: 255, nullable: true })
+	telegram?: string;
+
+	/** OneCRM HQ: LinkedIn profile URL. */
+	@ApiPropertyOptional({ type: () => String })
+	@IsOptional()
+	@IsString()
+	@MaxLength(255)
+	@MultiORMColumn({ type: 'varchar', length: 255, nullable: true })
+	linkedin?: string;
+
+	/** OneCRM HQ: X (Twitter) profile URL. */
+	@ApiPropertyOptional({ type: () => String })
+	@IsOptional()
+	@IsString()
+	@MaxLength(255)
+	@MultiORMColumn({ type: 'varchar', length: 255, nullable: true })
+	xProfile?: string;
+
 	/**
 	 * Represents the invite status of the organization contact.
 	 */

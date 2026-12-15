@@ -63,6 +63,23 @@ export class ContactViewComponent extends TranslationBaseComponent implements On
 		deleted: 'CONTACTS_PAGE.NOTE_DELETED'
 	};
 
+	/** OneCRM HQ: digits only, for a wa.me link. */
+	waDigits(value: string): string {
+		return (value || '').replace(/\D/g, '');
+	}
+
+	/** OneCRM HQ: a Telegram username/ID or t.me link, as a t.me link. */
+	tgLink(value: string): string {
+		const v = (value || '').trim();
+		return /^https?:\/\//i.test(v) ? v : 'https://t.me/' + v.replace(/^@/, '');
+	}
+
+	/** OneCRM HQ: a full profile URL, or a bare handle under `base`. */
+	profileUrl(value: string, base: string): string {
+		const v = (value || '').trim();
+		return /^https?:\/\//i.test(v) ? v : base + v.replace(/^@/, '');
+	}
+
 	constructor(
 		readonly translateService: TranslateService,
 		private activatedRoute: ActivatedRoute,
