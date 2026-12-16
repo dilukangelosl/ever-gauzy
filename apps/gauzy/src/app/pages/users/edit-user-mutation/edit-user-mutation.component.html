@@ -23,6 +23,9 @@
                 (selectedChange)="onUsersSelected($event)"
                 >
               </ga-user-multi-select>
+              <nb-checkbox class="mt-2" [checked]="addAsEmployee" (checkedChange)="addAsEmployee = $event">
+                Also add as employee (can be assigned tasks)
+              </nb-checkbox>
             </form>
           }
         </div>

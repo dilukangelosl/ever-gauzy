@@ -281,22 +281,34 @@ export class UsersComponent extends PaginationFilterBaseComponent implements OnI
 	 *
 	 * @param user - The user data to be added or edited.
 	 */
-	async addOrEditUser(user: IUserOrganizationCreateInput): Promise<void> {
-		// Check if the user is active
-		if (user.isActive) {
-			// Create the user in the organization and wait for the operation to complete
-			await firstValueFrom(this.userOrganizationsService.create(user));
-
-			// Show a success message using ToastrService
+	async addOrEditUser(
+		input: IUserOrganizationCreateInput & { isMember?: boolean; addAsEmployee?: boolean }
+	): Promise<void> {
+		const { isMember, addAsEmployee, ...user } = input;
+		if (!user.isActive) return;
+		try {
+			if (!isMember) await firstValueFrom(this.userOrganizationsService.create(user));
+			// OneCRM HQ: an existing account added here also gets an employee record, so it shows on the
+			// Employees page and can be assigned tasks (accepting an invite with an existing account does neither).
+			if (addAsEmployee) {
+				await firstValueFrom(
+					this.employeesService.create({
+						userId: user.userId,
+						organizationId: user.organizationId,
+						tenantId: user.tenantId,
+						startedWorkOn: new Date()
+					})
+				);
+			}
 			this.toastrService.success('NOTES.ORGANIZATIONS.ADD_NEW_USER_TO_ORGANIZATION', {
 				username: this.userName.trim(),
 				orgname: this.store.selectedOrganization.name
 			});
-
-			// Trigger updates for other components or subscribers
-			this._refresh$.next(true);
-			this.subject$.next(true);
+		} catch (error) {
+			this.toastrService.danger(error?.error?.message || error?.message || 'Could not add user');
 		}
+		this._refresh$.next(true);
+		this.subject$.next(true);
 	}
 
 	/**

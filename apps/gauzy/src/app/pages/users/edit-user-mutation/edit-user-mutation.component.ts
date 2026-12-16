@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
-import { IOrganization, IUserOrganization, RolesEnum } from '@gauzy/contracts';
+import { firstValueFrom } from 'rxjs';
+import { IOrganization, IUserOrganization } from '@gauzy/contracts';
 import { TranslateService } from '@ngx-translate/core';
 import { TranslationBaseComponent } from '@gauzy/ui-core/i18n';
-import { Store, UsersOrganizationsService } from '@gauzy/ui-core/core';
+import { EmployeesService, Store, UsersOrganizationsService } from '@gauzy/ui-core/core';
 import { BasicInfoFormComponent } from '@gauzy/ui-core/shared';
 
 @Component({
@@ -26,10 +27,15 @@ export class EditUserMutationComponent extends TranslationBaseComponent implemen
 	selectedUsersIds: string[];
 	selectedOrganizationId: string;
 	disableButton = true;
+	/** OneCRM HQ: also create the employee record, so the person can be assigned tasks here. */
+	addAsEmployee = true;
+	private memberIds = new Set<string>();
+	private employeeUserIds = new Set<string>();
 
 	constructor(
 		private readonly fb: UntypedFormBuilder,
 		private usersOrganizationsService: UsersOrganizationsService,
+		private readonly employeesService: EmployeesService,
 		readonly translateService: TranslateService,
 		private readonly store: Store
 	) {
@@ -53,11 +59,18 @@ export class EditUserMutationComponent extends TranslationBaseComponent implemen
 
 		const { items } = await this.usersOrganizationsService.getAll(['user', 'user.role', 'user.tags'], { tenantId });
 
-		const usersVm = [];
-		const existedUsers = items.filter((item) => item.organizationId === organizationId).map((item) => item.userId);
+		// OneCRM HQ: list anyone in the tenant who is not yet BOTH a member and an employee of this
+		// organization (EMPLOYEE-role users included), so an existing account can be added in one step.
+		const { items: employees = [] } = await firstValueFrom(
+			this.employeesService.getAll([], { organizationId, tenantId })
+		);
+		this.employeeUserIds = new Set(employees.map((employee) => employee.userId));
+		this.memberIds = new Set(items.filter((item) => item.organizationId === organizationId).map((item) => item.userId));
 
-		for (const orgUser of items.filter((item) => !existedUsers.includes(item.userId))) {
-			if (orgUser.isActive && orgUser.user.role.name !== RolesEnum.EMPLOYEE) {
+		const usersVm = [];
+		for (const orgUser of items) {
+			const done = this.memberIds.has(orgUser.userId) && this.employeeUserIds.has(orgUser.userId);
+			if (orgUser.isActive && orgUser.user && !done) {
 				usersVm.push({
 					firstName: orgUser.user.firstName || '',
 					lastName: orgUser.user.lastName || '',
@@ -100,7 +113,9 @@ export class EditUserMutationComponent extends TranslationBaseComponent implemen
 					userId: this.selectedUsersIds[i],
 					organizationId: organization.id,
 					tenantId: organization.tenantId,
-					isActive: true
+					isActive: true,
+					isMember: this.memberIds.has(this.selectedUsersIds[i]),
+					addAsEmployee: this.addAsEmployee && !this.employeeUserIds.has(this.selectedUsersIds[i])
 				});
 			}
 		}

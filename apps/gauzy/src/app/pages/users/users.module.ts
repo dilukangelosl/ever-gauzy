@@ -12,7 +12,8 @@ import {
 	NbSpinnerModule,
 	NbSidebarModule,
 	NbLayoutModule,
-	NbActionsModule
+	NbActionsModule,
+	NbCheckboxModule
 } from '@nebular/theme';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -63,6 +64,7 @@ const COMPONENTS = [
 		UserOrganizationsMultiSelectModule,
 		OrganizationsModule,
 		NbActionsModule,
+		NbCheckboxModule,
 		NbCardModule,
 		NbButtonModule,
 		NbInputModule,
