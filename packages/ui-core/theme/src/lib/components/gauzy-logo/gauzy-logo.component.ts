@@ -11,11 +11,10 @@ import {
 	ChangeDetectionStrategy
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { combineLatest } from 'rxjs';
-import { tap, debounceTime, map } from 'rxjs/operators';
+import { tap, map } from 'rxjs/operators';
 import { NbThemeService } from '@nebular/theme';
 import { untilDestroyed, UntilDestroy } from '@ngneat/until-destroy';
-import { IUser, IWorkSpace } from '@gauzy/contracts';
+import { IOrganization } from '@gauzy/contracts';
 import { Environment, GAUZY_ENV } from '@gauzy/ui-config';
 import { DEFAULT_SVG, distinctUntilChange } from '@gauzy/ui-core/common';
 import { Store } from '@gauzy/ui-core/core';
@@ -109,15 +108,12 @@ export class GauzyLogoComponent implements AfterViewInit, OnInit, OnDestroy {
 		// the switcher panel has fetched the workspace list, so the signed-in
 		// user's own tenant is the authoritative source until then (and the only
 		// one available to users with a single tenant, who never load the list).
-		combineLatest([this._store.user$, this._store.selectedWorkspace$])
+		// OneCRM HQ: one tenant only, so the switcher shows the selected ORGANIZATION.
+		this._store.selectedOrganization$
 			.pipe(
-				debounceTime(100),
-				// Narrow to the two values actually rendered BEFORE the equality
-				// check — `user$` carries the whole user graph, and comparing that
-				// on every emission is pure waste.
-				map(([user, workspace]: [IUser, IWorkSpace]) => ({
-					name: workspace?.name || user?.tenant?.name || '',
-					logo: workspace?.imgUrl || user?.tenant?.logo || DEFAULT_SVG
+				map((organization: IOrganization) => ({
+					name: organization?.name || '',
+					logo: organization?.imageUrl || DEFAULT_SVG
 				})),
 				distinctUntilChange(),
 				tap(({ name, logo }) => {

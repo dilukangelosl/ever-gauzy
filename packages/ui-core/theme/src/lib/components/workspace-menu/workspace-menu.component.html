@@ -1,7 +1,24 @@
 <div gauzyOutside (clickOutside)="onClickOutside($event)" class="workspace-dropdown" role="menu" tabindex="0">
 	<div class="workspace-content">
 		<div class="workspace-left-section">
-			<ngx-gauzy-workspaces></ngx-gauzy-workspaces>
+			<!-- OneCRM HQ: single tenant, so the panel lists organizations instead of workspaces. -->
+			<div class="org-caption">{{ 'HEADER.SELECT_AN_ORGANIZATION' | translate }}</div>
+			@for (org of organizations; track org.id) {
+			<button
+				type="button"
+				class="org-item"
+				[class.active]="org.id === selectedOrganizationId"
+				[attr.aria-current]="org.id === selectedOrganizationId ? 'true' : null"
+				(click)="switchOrganization(org)"
+			>
+				@if (org.imageUrl) {
+				<img class="org-avatar" [src]="org.imageUrl" alt="" />
+				} @else {
+				<span class="org-avatar org-initials" aria-hidden="true">{{ org.name?.charAt(0) | uppercase }}</span>
+				}
+				<span class="org-name" [title]="org.name">{{ org.name }}</span>
+			</button>
+			}
 		</div>
 		<div class="workspace-right-section">
 			<div class="setting action">

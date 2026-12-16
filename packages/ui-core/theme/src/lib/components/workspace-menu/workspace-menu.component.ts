@@ -2,7 +2,14 @@ import { Component, DestroyRef, EventEmitter, inject, OnDestroy, OnInit, Output,
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { GA_MENU_ALWAYS_EXPANDED } from '@gauzy/ui-core/core';
+import { IOrganization } from '@gauzy/contracts';
+import {
+	GA_MENU_ALWAYS_EXPANDED,
+	NavigationService,
+	OrganizationContextService,
+	Store,
+	UsersOrganizationsService
+} from '@gauzy/ui-core/core';
 
 @Component({
 	selector: 'gauzy-workspace-menu',
@@ -17,6 +24,16 @@ import { GA_MENU_ALWAYS_EXPANDED } from '@gauzy/ui-core/core';
 export class WorkspaceMenuComponent implements OnInit, OnDestroy {
 	private readonly _router = inject(Router);
 	private readonly _destroyRef = inject(DestroyRef);
+	private readonly _store = inject(Store);
+	private readonly _userOrganizations = inject(UsersOrganizationsService);
+	private readonly _organizationContext = inject(OrganizationContextService);
+	private readonly _navigation = inject(NavigationService);
+
+	public organizations: IOrganization[] = [];
+
+	get selectedOrganizationId(): string | undefined {
+		return this._store.selectedOrganization?.id;
+	}
 
 	@Output()
 	public close: EventEmitter<void> = new EventEmitter<void>();
@@ -37,6 +54,7 @@ export class WorkspaceMenuComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.armTimer = setTimeout(() => (this.armed = true));
+		this.loadOrganizations();
 
 		// Close once the page picked from the panel has loaded. Its links are INSIDE the panel, so
 		// `gauzyOutside` never dismisses it, and it used to stay open over the new page. Compared on
@@ -51,6 +69,29 @@ export class WorkspaceMenuComponent implements OnInit, OnDestroy {
 				takeUntilDestroyed(this._destroyRef)
 			)
 			.subscribe(() => this.onClick());
+	}
+
+	private async loadOrganizations(): Promise<void> {
+		const { id: userId, tenantId } = this._store.user || ({} as any);
+		if (!userId) return;
+		try {
+			const { items = [] } = await this._userOrganizations.getAll(['organization'], { userId, tenantId });
+			const seen = new Set<string>();
+			this.organizations = items
+				.map(({ organization }) => organization)
+				.filter((org) => org && !seen.has(org.id) && seen.add(org.id))
+				.sort((a, b) => a.name.localeCompare(b.name));
+		} catch (error) {
+			console.error('Failed to load organizations:', error);
+		}
+	}
+
+	public async switchOrganization(organization: IOrganization): Promise<void> {
+		if (organization.id !== this.selectedOrganizationId) {
+			const success = await this._organizationContext.switchOrganization(organization);
+			if (success) await this._navigation.updateQueryParams({ organizationId: organization.id });
+		}
+		this.onClick();
 	}
 
 	ngOnDestroy(): void {

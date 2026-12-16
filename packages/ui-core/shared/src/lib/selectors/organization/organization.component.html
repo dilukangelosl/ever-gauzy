@@ -78,7 +78,7 @@
 		class="gauzy-entity-select organization-entity-select"
 		[ngClass]="panelClass"
 		[addTag]="(hasEditOrganization$ | async) && addTag && isOpen ? createNew : null"
-		[searchable]="isOpen"
+		[searchable]="true"
 		[clearable]="false"
 		[items]="organizations"
 		bindLabel="name"
