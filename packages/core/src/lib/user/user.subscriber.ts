@@ -26,6 +26,8 @@ export class UserSubscriber extends BaseEntityEventSubscriber<User> {
 	 */
 	async beforeEntityCreate(entity: User): Promise<void> {
 		try {
+			// OneCRM HQ: emails are stored lower-cased, so a login typed in any case finds the account.
+			if (typeof entity.email === 'string') entity.email = entity.email.trim().toLowerCase();
 			// Set a default imageUrl using a dummy image if not already provided
 			entity.imageUrl = entity.imageUrl || getUserDummyImage(entity);
 			// A dummyimage.com placeholder sent by a client is stored as the API's own (a first-party URL).
@@ -46,6 +48,8 @@ export class UserSubscriber extends BaseEntityEventSubscriber<User> {
 	 */
 	async beforeEntityUpdate(entity: User, em?: MultiOrmEntityManager): Promise<void> {
 		try {
+			// OneCRM HQ: emails are stored lower-cased, so a login typed in any case finds the account.
+			if (typeof entity.email === 'string') entity.email = entity.email.trim().toLowerCase();
 			// A dummyimage.com placeholder sent by a client is stored as the API's own (a first-party URL).
 			replaceDummyImageUrl(entity, 'imageUrl');
 			this.serializeUiPreferencesForSQLite(entity);

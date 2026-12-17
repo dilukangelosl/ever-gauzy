@@ -52,6 +52,7 @@ import {
 } from '@gauzy/plugin';
 import { MultiORMEnum, getORMType } from '../core/utils';
 import { ApiExceptionFilter, DatabaseErrorFilter } from '../core/errors';
+import { EmailLowercaseInterceptor } from './email-lowercase.interceptor';
 import { RequestContextMiddleware } from '../core/context';
 import { coreEntities } from '../core/entities';
 import { coreSubscribers } from '../core/entities/subscribers';
@@ -119,6 +120,8 @@ export async function bootstrap(pluginConfig?: Partial<ApplicationPluginConfig>)
 
 	// Set query parser to extended (In Express v5, query parameters are no longer parsed using the qs library by default.)
 	app.set('query parser', 'extended');
+	// OneCRM HQ: emails are compared lower-cased (see ./email-lowercase.interceptor.ts).
+	app.useGlobalInterceptors(new EmailLowercaseInterceptor());
 	// Express 5 parses `req.query` on every read; once per request is enough (see ./request-query-memo.ts).
 	memoizeRequestQuery(app.getHttpAdapter().getInstance());
 
