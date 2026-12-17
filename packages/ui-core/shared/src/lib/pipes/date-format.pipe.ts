@@ -15,7 +15,7 @@ import { Store } from '@gauzy/ui-core/core';
 export class DateFormatPipe implements PipeTransform {
 	private readonly store = inject(Store);
 
-	dateFormat: string = 'd MMMM, y';
+	dateFormat: string = 'D MMMM, YYYY';
 	regionCode: string = RegionsEnum.EN;
 	locale: string;
 
@@ -26,7 +26,7 @@ export class DateFormatPipe implements PipeTransform {
 				filter((organization: IOrganization) => !!organization),
 				tap((organization: IOrganization) => {
 					this.regionCode = organization.regionCode || RegionsEnum.EN;
-					this.dateFormat = organization.dateFormat || 'd MMMM, y';
+					this.dateFormat = organization.dateFormat || 'D MMMM, YYYY';
 				}),
 				untilDestroyed(this)
 			)

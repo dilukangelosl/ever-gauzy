@@ -16,7 +16,7 @@ export class DateTimeFormatPipe implements PipeTransform {
 	private readonly store = inject(Store);
 
 	timeFormat: number = TimeFormatEnum.FORMAT_12_HOURS;
-	dateFormat: string = 'd MMMM, y H:mm';
+	dateFormat: string = 'D MMMM, YYYY H:mm';
 	regionCode: string = RegionsEnum.EN;
 
 	constructor() {
