@@ -355,10 +355,7 @@ export class TaskComponent extends PaginationFilterBaseComponent implements OnIn
 		if (this.isTasksPage()) {
 			return {
 				employeesMergedTeams: {
-					title:
-						this.getTranslation('TASKS_PAGE.TASK_MEMBERS') +
-						'/' +
-						this.getTranslation('TASKS_PAGE.TASK_TEAMS'),
+					title: this.getTranslation('TASKS_PAGE.TASK_ASSIGNED_TO'),
 					type: 'custom',
 					isFilterable: false,
 					renderComponent: EmployeesMergedTeamsComponent,
