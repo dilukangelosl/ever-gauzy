@@ -42,15 +42,6 @@
 				<span>{{ 'CONTEXT_MENU.CHAT' | translate }}</span>
 			</button>
 		}
-		<!-- FAQ had neither a link nor a click handler in the header menu — it was a
-		     dead entry there. It points at the published FAQ on the docs site, which is
-		     the only FAQ that exists (there is no in-app `faq` route). An <a> rather
-		     than a <button>: it leaves the app, so it should behave like a link
-		     (middle-click, ctrl-click, "copy link address"). -->
-		<a class="panel-row" [href]="faqUrl" target="_blank" rel="noopener noreferrer" (click)="closeSidebar()">
-			<nb-icon icon="clipboard-outline"></nb-icon>
-			<span>{{ 'CONTEXT_MENU.FAQ' | translate }}</span>
-		</a>
 		<button type="button" class="panel-row" (click)="navigateTo(['/pages/help'])">
 			<nb-icon icon="question-mark-circle-outline"></nb-icon>
 			<span>{{ 'CONTEXT_MENU.HELP' | translate }}</span>

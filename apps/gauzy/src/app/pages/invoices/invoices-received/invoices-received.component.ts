@@ -341,7 +341,9 @@ export class InvoicesReceivedComponent extends PaginationFilterBaseComponent imp
 			},
 			mode: 'external',
 			selectedRowIndex: -1,
-			noDataMessage: this.getTranslation('SM_TABLE.NO_DATA.RECEIVE_ESTIMATE'),
+			noDataMessage: this.getTranslation(
+				this.isEstimate ? 'SM_TABLE.NO_DATA.RECEIVE_ESTIMATE' : 'SM_TABLE.NO_DATA.RECEIVE_INVOICE'
+			),
 			columns: {
 				invoiceNumber: {
 					title: this.isEstimate

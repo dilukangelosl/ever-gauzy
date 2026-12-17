@@ -278,16 +278,7 @@
 			</div>
 		</form>
 	</nb-card-body>
-	<nb-card-footer [style.visibility]="hideAlert ? 'hidden' : 'visible'">
-		<nb-alert (close)="hideAlert = true" status="primary" class="alert" closable>
-			<nb-icon size="tiny" icon="info-outline"></nb-icon>
-			<div
-				[innerHTML]="
-					'TIMER_TRACKER.ALERT_DESKTOP_DOWNLOAD' | translate : { downloadURL: PLATFORM_WEBSITE_DOWNLOAD_URL }
-				"
-			></div>
-		</nb-alert>
-	</nb-card-footer>
+	<!-- OneCRM HQ: no desktop-app download note (it linked to gauzy.co). -->
 </nb-card>
 }
 
