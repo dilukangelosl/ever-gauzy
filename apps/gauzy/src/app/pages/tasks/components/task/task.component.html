@@ -61,6 +61,7 @@
 								[settings]="settingsSmartTable"
 								[source]="smartTableSource"
 								(userRowSelect)="selectTask($event)"
+								(dblclick)="openClickedTask()"
 							></angular2-smart-table>
 						</div>
 						<ng-container
@@ -76,6 +77,7 @@
 							[settings]="settingsSmartTable"
 							[source]="availableTasks$ | async"
 							(onSelectedItem)="selectTask($event)"
+							(dblclick)="openClickedTask()"
 							(scroll)="onScroll()"
 						></ga-card-grid>
 					}

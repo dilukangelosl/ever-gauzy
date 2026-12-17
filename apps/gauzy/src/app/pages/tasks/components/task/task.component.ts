@@ -975,6 +975,15 @@ export class TaskComponent extends PaginationFilterBaseComponent implements OnIn
 	selectTask({ isSelected, data }) {
 		this.disableButton = !isSelected;
 		this.selectedTask = isSelected ? data : null;
+		// The second click of a double-click can deselect the row, so the row itself is kept for `openClickedTask`.
+		this._lastClickedTask = data ?? null;
+	}
+
+	private _lastClickedTask: ITask | null = null;
+
+	/** OneCRM HQ: double-clicking a task opens it in the View drawer, without the extra View click. */
+	openClickedTask(): void {
+		if (this._lastClickedTask) this.viewTask(this._lastClickedTask);
 	}
 
 	/** Drawer heading follows the page flavour (dashboard / me / team). */
