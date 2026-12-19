@@ -213,5 +213,16 @@
 			<!-- Issue-style header: project / key, title, status. -->
 			<ga-task-view-header recordViewHeader [task]="viewedTask" [status]="viewStatus"></ga-task-view-header>
 		</ngx-record-view>
+		<div class="drawer-comments mt-4">
+			<h6 class="mb-3">{{ 'PROJECT_VIEW.COMMENTS' | translate }}</h6>
+			<ga-entity-comments
+				[entity]="commentEntity"
+				[entityId]="viewedTask.id"
+				[entityName]="viewedTask.title"
+				[organizationId]="organization?.id"
+				[tenantId]="organization?.tenantId"
+				[reactions]="true"
+			></ga-entity-comments>
+		</div>
 	}
 </ngx-record-view-drawer>

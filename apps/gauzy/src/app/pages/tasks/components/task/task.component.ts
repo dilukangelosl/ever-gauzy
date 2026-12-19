@@ -115,6 +115,7 @@ export class TaskComponent extends PaginationFilterBaseComponent implements OnIn
 	dataLayoutStyle = ComponentLayoutStyleEnum.TABLE;
 	componentLayoutStyleEnum = ComponentLayoutStyleEnum;
 	public organization: IOrganization;
+	readonly commentEntity = BaseEntityEnum.Task;
 	viewMode: TaskListTypeEnum = TaskListTypeEnum.GRID;
 	taskListTypeEnum = TaskListTypeEnum;
 	defaultProject = ALL_PROJECT_SELECTED;
